@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="estilo.css">
+  <meta charset="UTF-8">
+  <title>BabySyko</title>
+</head>
+<body>
+  <div class="banner">
+    <img src="perfil.jpg" alt="perfil" class="perfil">
+    <img src="titulo.png" alt="titulo" class="titulo">
+  </div>
+  <section class="biblioteca-musical">
+    <h2>Las Bélicas</h2>
+    <div class="cancion">
+      <img src="imagenmusica/trueno.png" alt="Portada Mando Trueno">
+      <div class="info-cancion">
+        <h3>Mando Trueno</h3>
+        <p>Baby Syko</p>
+        <audio controls preload="none">
+          <source src="musica/mando-trueno.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+    </div>
+      <div class="cancion">
+        <img src="imagenmusica/blindado.png" alt="Portada El Blindadón">
+        <div class="info-cancion">
+          <h3>El Blindadón</h3>
+          <p>Baby Syko</p>
+          <audio controls preload="none">
+            <source src="musica/el_blindadon.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+    </div>
+  </section>
+ <script>
+    const reproductores = document.querySelectorAll('audio');
+
+    reproductores.forEach(audio => {
+      audio.addEventListener('play', () => {
+        reproductores.forEach(otroAudio => {
+          if (otroAudio !== audio) {
+            otroAudio.pause();
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
